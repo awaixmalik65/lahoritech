@@ -3,25 +3,67 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gold-bright: #F5C842;
+  --gold-mid:    #C9A84C;
+  --gold-dark:   #7A5C00;
+  --dark-bg:     #060608;
+  --dark-surface:#111118;
+  --text-primary:#F0E6C8;
+  --text-muted:  #A89060;
+  --border-gold: rgba(197,163,76,0.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { cursor: none; box-sizing: border-box; }
+html { scroll-behavior: auto; }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #060608;
+  color: #F0E6C8;
+  font-family: var(--font-rajdhani), sans-serif;
+  overflow-x: hidden;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
+.marquee-track { animation: marquee 40s linear infinite; }
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #C9A84C 0%, #F5C842 25%, #F0E6C8 50%, #F5C842 75%, #C9A84C 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(197,163,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197,163,76,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #060608; }
+::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 2px; }
+
+.section-label {
+  font-family: var(--font-rajdhani), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #A89060;
+}
+
+@media (hover: none) { * { cursor: auto; } }
