@@ -11,7 +11,7 @@ const stats: StatConfig[] = [
   { end: 9,   suffix: '',  label: 'Core Services' },
 ]
 
-function Counter({ end, suffix, label, prefix = '' }: StatConfig) {
+function Counter({ end, suffix, prefix = '' }: Omit<StatConfig, 'label'> & { label?: string }) {
   const ref    = useRef<HTMLSpanElement>(null)
   const isView = useInView(ref, { once: true, margin: '-80px' })
 
