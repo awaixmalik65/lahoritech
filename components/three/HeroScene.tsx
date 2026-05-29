@@ -72,7 +72,7 @@ function ParticleField() {
     <group ref={groupRef}>
       <points>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" array={positions} count={PARTICLE_COUNT} itemSize={3} />
+          <bufferAttribute attach="attributes-position" args={[positions, 3]} count={PARTICLE_COUNT} />
         </bufferGeometry>
         <pointsMaterial size={0.06} color="#C9A84C" sizeAttenuation transparent opacity={0.85} />
       </points>
